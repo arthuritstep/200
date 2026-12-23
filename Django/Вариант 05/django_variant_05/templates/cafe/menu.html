@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <p>
+        <a href="{% url 'menu' %}">Все</a>
+        {% for category in categories %}
+            | <a href="{% url 'menu' %}?category={{ category.pk }}">{{ category.name }}</a>
+        {% endfor %}
+    </p>
+
+    {% for group in groups %}
+        {% if group.visible_dishes %}
+            <h2>{{ group.name }}</h2>
+            {% for dish in group.visible_dishes %}
+                <div class="card row">
+                    <span>{{ dish.name }}</span>
+                    <b>{{ dish.price }} ₸</b>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% empty %}
+        <p>Меню пока пустое.</p>
+    {% endfor %}
+{% endblock %}

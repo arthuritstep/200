@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <form method="get" class="card">
+        <input type="text" name="q" value="{{ query }}" placeholder="Название книги">
+        <button type="submit">Найти</button>
+        <a href="{% url 'book_list' %}">Сбросить</a>
+    </form>
+
+    {% for book in books %}
+        <div class="card">
+            <b>{{ book.title }}</b>, {{ book.year }} г.<br>
+            <a href="{% url 'author_detail' book.author.pk %}">{{ book.author.name }}</a>
+        </div>
+    {% empty %}
+        <p>Ничего не найдено.</p>
+    {% endfor %}
+{% endblock %}

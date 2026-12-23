@@ -1,0 +1,170 @@
+ЭКЗАМЕН 252P — ОТВЕТЫ
+* = в исходном файле часть кода пропала, восстановлено по смыслу
+
+
+========== REACT ==========
+
+1. В — JavaScript-библиотека для создания пользовательских интерфейсов
+2. В — Meta (Facebook)
+3. Г — синтаксис, похожий на HTML, внутри JavaScript
+4. Г — npm create vite@latest
+5. Г — npm run dev
+6. Б — функция, которая возвращает JSX
+7. Г — с заглавной (Button)
+8. Б — className="box"
+9. В — {выражение}
+10. Г — фрагмент <>…</>
+11. Б — style={{ color: "red" }}
+12. Б — данные, которые родитель передаёт компоненту
+13. Г — нет, props только для чтения
+14. А — содержимое между открывающим и закрывающим тегом
+15. А — начальное значение состояния
+16. В — setCount(count + 1)
+17. Г — setCount(prev => prev + 1)
+18. Б — компонент перерисовывается с новым значением
+19. Б — на верхнем уровне компонента или своего хука
+20. В — onClick={handleClick}
+21. А — функция вызовется сразу при рендере
+22. Г — onClick={() => remove(id)}
+23. А — items.map(item => <li key={item.id}>{item.name}</li>) *
+24. Г — чтобы React различал элементы при обновлении
+25. Г — уникальный id элемента
+26. В — {isLoggedIn && <Компонент />} *
+27. Г — {isOpen ? <A /> : <B />} *
+28. В — value={text} и onChange={e => setText(e.target.value)}
+29. Б — e.target.value
+30. В — e.preventDefault() в onSubmit
+31. Г — после рендера компонента
+32. В — один раз после первого рендера
+33. Б — после каждого рендера
+34. В — после первого рендера и при изменении count
+35. Б — функция очистки (cleanup)
+36. Г — внутри useEffect
+37. А — clearInterval в функции очистки
+38. А — перенос состояния в общий родительский компонент
+39. Б — вызвать колбэк, полученный через props
+40. А — передача props через много уровней
+41. Б — Context API (useContext)
+42. В — const ThemeContext = createContext()
+43. А — useContext(ThemeContext)
+44. Б — setItems([...items, newItem])
+45. А — setItems(items.filter(i => i.id !== id))
+46. А — setUser({ ...user, name: "Ali" })
+47. Б — React не заметит изменения и не перерисует
+48. А — react-router-dom
+49. В — <Link to="..."> *
+50. А — useParams()
+51. Б — useNavigate()
+52. Г — лёгкая копия DOM в памяти
+53. Б — ReactDOM.createRoot(el).render(<App />) *
+54. Г — начинаться с use (useFetch)
+55. Г — при изменении state, props или перерисовке родителя
+56. А — .jsx
+57. А — import "./App.css"
+58. В — import styles from "./Button.module.css", className={styles.btn}
+59. А — <img src="/logo.png" /> *
+60. А — операторы if и for
+61. Б — обязательно закрывать: <img />, <input /> *
+62. В — {/* комментарий */}
+63. Г — htmlFor
+64. Б — function Button({ text = "OK" }) {}
+65. А — <Child addItem={addItem} /> *
+66. В — npm run build
+67. В — в самом компоненте через useState
+68. Г — в map не задан уникальный key
+69. В — вызов setState прямо в теле компонента
+70. В — описание проекта, скрипты и зависимости
+71. А — npm install axios
+72. А — .tsx
+73. Г — type ButtonProps = { text: string; onClick: () => void }
+74. В — axios.get(url)
+75. В — response.data
+76. Б — сборка интерфейса из небольших компонентов
+77. Г — { data, loading, error }
+78. А — Create, Read, Update, Delete
+79. Б — useState
+80. Б — localStorage: записывать в useEffect, читать при старте
+
+
+========== DJANGO ==========
+
+1. Г — веб-фреймворк на Python
+2. Б — MVT (Model — View — Template)
+3. Б — django-admin startproject mysite
+4. В — python manage.py startapp blog
+5. Б — python manage.py runserver
+6. Б — добавить в INSTALLED_APPS в settings.py
+7. Б — models.py
+8. А — models.Model
+9. Б — models.CharField(max_length=200)
+10. Б — DecimalField(max_digits=10, decimal_places=2)
+11. В — DateTimeField(auto_now_add=True)
+12. Б — ForeignKey
+13. В — зависимые объекты тоже удаляются
+14. А — ManyToManyField
+15. А — __str__: текстовое представление объекта *
+16. Б — python manage.py makemigrations
+17. В — python manage.py migrate
+18. А — python manage.py createsuperuser
+19. А — admin.site.register(Post) в admin.py
+20. Г — Post.objects.all()
+21. В — Post.objects.filter(published=True)
+22. Б — Post.objects.get(id=1)
+23. В — исключение DoesNotExist
+24. В — возвращает объект или страницу 404
+25. В — exclude()
+26. В — order_by("-created_at")
+27. В — filter(title__icontains="django")
+28. А — filter(price__gt=100)
+29. Б — Post.objects.create(title="Привет")
+30. А — post.save()
+31. В — request
+32. Б — render(request, "index.html", context)
+33. Б — в urls.py, список urlpatterns
+34. А — path("post/<int:id>/", views.detail, name="detail") *
+35. В — path("blog/", include("blog.urls"))
+36. Г — строить ссылки по имени ({% url %}, reverse)
+37. Б — {{ title }}
+38. Г — {% for post in posts %} … {% endfor %}
+39. А — {% if user.is_authenticated %} … {% endif %}
+40. В — {% extends "base.html" %} и {% block %}
+41. В — {% url 'detail' post.id %}
+42. Г — {% load static %} и {% static 'css/style.css' %}
+43. А — {% csrf_token %}
+44. Б — request.POST.get("name")
+45. В — forms.Form или forms.ModelForm
+46. Г — form.is_valid()
+47. А — form.cleaned_data
+48. Г — form.save()
+49. Б — ListView
+50. Г — DetailView
+51. Г — path("", views.PostList.as_view())
+52. А — DATABASES в settings.py
+53. В — MEDIA_ROOT, MEDIA_URL и ImageField/FileField
+54. А — домены, с которых Django принимает запросы
+55. А — чтобы не хранить секреты в коде и репозитории
+56. А — re_path задаёт маршрут регулярным выражением
+57. В — строит URL по имени маршрута
+58. Г — класс, добавляющий поведение через наследование
+59. Г — CreateView
+60. Г — поля в списке объектов в админке
+61. Г — редактировать связанные объекты на странице родителя
+62. Г — сортировку, имя таблицы, verbose_name
+63. А — OneToOneField
+64. А — объект для запросов к БД (objects), можно свой
+65. Б — python manage.py migrate blog 0002
+66. Б — миграция, изменяющая данные (RunPython)
+67. Г — сложные условия с ИЛИ (|) и НЕ (~)
+68. А — обращение к значению поля в самом запросе
+69. В — annotate — к каждому объекту, aggregate — один итог
+70. Г — запрос выполняется, только когда нужны данные
+71. В — запрос за списком + запрос на каждый связанный объект
+72. А — ForeignKey/OneToOne одним запросом через JOIN
+73. Г — ManyToMany и обратные связи, отдельным запросом
+74. Б — SQL-запросы, время и настройки при разработке
+75. В — поля и create/update создаются по модели
+76. Г — метод validate_title(self, value)
+77. Г — ModelViewSet
+78. Б — создаёт URL-маршруты для ViewSet
+79. А — IsAuthenticated
+80. Г — выдавать набор прав сразу многим пользователям

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <form method="post" class="card">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Добавить</button>
+    </form>
+
+    {% for task in tasks %}
+        <div class="card row">
+            <span class="{% if task.is_done %}done{% endif %}">{{ task.title }}</span>
+            <span>
+                {% if not task.is_done %}
+                    <form method="post" action="{% url 'task_done' task.pk %}">
+                        {% csrf_token %}
+                        <button type="submit">Выполнено</button>
+                    </form>
+                {% endif %}
+                <form method="post" action="{% url 'task_delete' task.pk %}">
+                    {% csrf_token %}
+                    <button type="submit">Удалить</button>
+                </form>
+            </span>
+        </div>
+    {% empty %}
+        <p>Задач пока нет.</p>
+    {% endfor %}
+{% endblock %}

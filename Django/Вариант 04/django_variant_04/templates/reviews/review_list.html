@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <form method="post" class="card" novalidate>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Отправить</button>
+    </form>
+
+    {% if reviews %}
+        <h2>
+            Средняя оценка: {{ stats.average|floatformat:1 }},
+            отзывов: {{ stats.total }}
+        </h2>
+        {% for review in reviews %}
+            <div class="card">
+                <b>{{ review.name }}</b>, оценка {{ review.rating }} из 5<br>
+                <small>{{ review.created_at|date:"d.m.Y H:i" }}</small>
+                <p class="pre">{{ review.text }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Отзывов пока нет</p>
+    {% endif %}
+{% endblock %}

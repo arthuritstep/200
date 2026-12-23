@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <form method="get" class="card">
+        <select name="genre">
+            <option value="">Все жанры</option>
+            {% for genre in genres %}
+                <option value="{{ genre }}" {% if genre == selected %}selected{% endif %}>{{ genre }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Показать</button>
+    </form>
+
+    {% for movie in movies %}
+        <div class="card row {% if movie.rating >= 8 %}best{% endif %}">
+            <span><b>{{ movie.title }}</b> ({{ movie.year }}), {{ movie.genre }}</span>
+            <b>{{ movie.rating }}</b>
+        </div>
+    {% empty %}
+        <p>Фильмов нет.</p>
+    {% endfor %}
+{% endblock %}

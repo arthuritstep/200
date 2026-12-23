@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>{{ author.name }}</h2>
+    {% for book in books %}
+        <div class="card">{{ book.title }}, {{ book.year }} г.</div>
+    {% empty %}
+        <p>У автора пока нет книг.</p>
+    {% endfor %}
+    <a href="{% url 'book_list' %}">Назад к списку</a>
+{% endblock %}

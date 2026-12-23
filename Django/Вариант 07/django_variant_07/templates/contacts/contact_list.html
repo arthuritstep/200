@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <form method="get" class="card">
+        <input type="text" name="q" value="{{ query }}" placeholder="Имя или телефон">
+        <button type="submit">Найти</button>
+        <a href="{% url 'contact_list' %}">Сбросить</a>
+    </form>
+
+    {% for contact in contacts %}
+        <div class="card row">
+            <div>
+                <b>{{ contact.name }}</b><br>
+                {{ contact.phone }}
+                {% if contact.email %}<br>{{ contact.email }}{% endif %}
+                {% if contact.note %}<br><i>{{ contact.note }}</i>{% endif %}
+            </div>
+            <div>
+                <a href="{% url 'contact_edit' contact.pk %}">Изменить</a> |
+                <a href="{% url 'contact_delete' contact.pk %}">Удалить</a>
+            </div>
+        </div>
+    {% empty %}
+        <p>Контакты не найдены.</p>
+    {% endfor %}
+{% endblock %}

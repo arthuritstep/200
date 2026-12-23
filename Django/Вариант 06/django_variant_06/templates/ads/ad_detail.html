@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="card">
+        <h2>{{ ad.title }}</h2>
+        <p class="pre">{{ ad.description }}</p>
+        <p><b>Цена: {{ ad.price }} ₸</b></p>
+        <p>Телефон: {{ ad.phone }}</p>
+        <small>{{ ad.created_at|date:"d.m.Y H:i" }}</small>
+    </div>
+    <a href="{% url 'ad_list' %}">Назад к списку</a>
+{% endblock %}

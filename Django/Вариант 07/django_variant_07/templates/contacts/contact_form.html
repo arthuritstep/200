@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>{% if contact %}Изменить контакт{% else %}Новый контакт{% endif %}</h2>
+    <form method="post" class="card">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить</button>
+        <a href="{% url 'contact_list' %}">Отмена</a>
+    </form>
+{% endblock %}

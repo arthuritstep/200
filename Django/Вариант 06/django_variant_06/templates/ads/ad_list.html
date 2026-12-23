@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <p>
+        Сортировка:
+        <a href="?sort=price">дешевле</a> |
+        <a href="?sort=-price">дороже</a> |
+        <a href="{% url 'ad_list' %}">новые</a>
+    </p>
+
+    {% for ad in ads %}
+        <div class="card">
+            <h2><a href="{% url 'ad_detail' ad.pk %}">{{ ad.title }}</a></h2>
+            <p>{{ ad.description|truncatewords:10 }}</p>
+            <b>{{ ad.price }} ₸</b>
+        </div>
+    {% empty %}
+        <p>Объявлений пока нет.</p>
+    {% endfor %}
+{% endblock %}
